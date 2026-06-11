@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide Alternance – FO Tricastin | CNPE du Tricastin</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow+Condensed:wght@700;900&display=swap');
+
+  :root {
+    --fo-blue:    #003F87;
+    --fo-red:     #E2001A;
+    --fo-green:   #3DAA35;
+    --fo-white:   #FFFFFF;
+    --fo-light:   #EFF4FB;
+    --fo-grey:    #5A6472;
+    --fo-dark:    #0D1B2A;
+    --fo-yellow:  #F5C400;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--fo-white);
+    color: var(--fo-dark);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--fo-blue);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: .75rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .logo-fo {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-shrink: 0;
+  }
+
+  .logo-fo .fo-box {
+    background: var(--fo-red);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    padding: .2rem .45rem;
+    letter-spacing: -1px;
+  }
+
+  .logo-fo .fo-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+
+  .header-titles {
+    flex: 1;
+  }
+
+  .header-titles h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: white;
+    line-height: 1.1;
+  }
+
+  .header-titles p {
+    font-size: .8rem;
+    color: rgba(255,255,255,.75);
+    margin-top: .2rem;
+  }
+
+  .header-badge {
+    background: var(--fo-red);
+    color: white;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: .3rem .7rem;
+    border-radius: 2px;
+  }
+
+  /* ── NAV TABS ── */
+  .tabs-bar {
+    background: var(--fo-dark);
+    border-bottom: 3px solid var(--fo-red);
+  }
+
+  .tabs-inner {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .tabs-inner::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,.6);
+    font-family: 'Barlow', sans-serif;
+    font-size: .85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .85rem 1.4rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: color .2s, border-color .2s;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    white-space: nowrap;
+  }
+
+  .tab-btn .icon { font-size: 1rem; }
+
+  .tab-btn:hover { color: white; }
+
+  .tab-btn.active {
+    color: white;
+    border-bottom-color: var(--fo-yellow);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--fo-blue) 0%, #001F5C 60%, #00102E 100%);
+    color: white;
+    padding: 3.5rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -60px;
+    width: 320px; height: 320px;
+    background: var(--fo-red);
+    opacity: .1;
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 30%;
+    width: 200px; height: 200px;
+    background: var(--fo-green);
+    opacity: .08;
+    border-radius: 50%;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-kicker {
+    display: inline-block;
+    background: var(--fo-red);
+    color: white;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    padding: .25rem .75rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: .75rem;
+  }
+
+  .hero h2 span { color: var(--fo-yellow); }
+
+  .hero-lead {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,.85);
+    max-width: 640px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-cards {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-top: 3px solid var(--fo-yellow);
+    padding: .9rem 1.2rem;
+    border-radius: 4px;
+    min-width: 160px;
+    flex: 1;
+  }
+
+  .hero-card .hc-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--fo-yellow);
+    line-height: 1;
+  }
+
+  .hero-card .hc-label {
+    font-size: .78rem;
+    color: rgba(255,255,255,.75);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-top: .2rem;
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--fo-light);
+  }
+
+  .section-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--fo-blue);
+    color: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--fo-blue);
+    letter-spacing: .03em;
+    line-height: 1.1;
+  }
+
+  .section-header p {
+    font-size: .88rem;
+    color: var(--fo-grey);
+    margin-top: .25rem;
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid #DDE4EF;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 20px rgba(0,63,135,.12);
+    transform: translateY(-2px);
+  }
+
+  .card-head {
+    background: var(--fo-blue);
+    color: white;
+    padding: .9rem 1.1rem .7rem;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+  }
+
+  .card-head.green  { background: var(--fo-green); }
+  .card-head.red    { background: var(--fo-red); }
+  .card-head.dark   { background: var(--fo-dark); }
+  .card-head.yellow { background: var(--fo-yellow); color: var(--fo-dark); }
+
+  .card-head .ch-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+  .card-head h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1.2;
+  }
+
+  .card-body { padding: 1.1rem; }
+
+  .card-body p {
+    font-size: .88rem;
+    color: var(--fo-grey);
+    margin-bottom: .7rem;
+    line-height: 1.55;
+  }
+
+  .card-body p:last-child { margin-bottom: 0; }
+
+  .pill-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .5rem;
+  }
+
+  .pill-list li {
+    background: var(--fo-light);
+    color: var(--fo-blue);
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .25rem .65rem;
+    border-radius: 20px;
+    letter-spacing: .03em;
+  }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    background: var(--fo-light);
+    border-left: 4px solid var(--fo-blue);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: .88rem;
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+  }
+
+  .alert.red  { border-left-color: var(--fo-red);   background: #FFF5F6; }
+  .alert.green{ border-left-color: var(--fo-green);  background: #F3FCF2; }
+  .alert.yellow{ border-left-color: var(--fo-yellow); background: #FFFBEE; }
+
+  .alert-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+
+  .alert strong { color: var(--fo-blue); display: block; margin-bottom: .2rem; }
+  .alert.red strong { color: var(--fo-red); }
+  .alert.green strong { color: var(--fo-green); }
+
+  /* ── TABLE ── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-table thead th {
+    background: var(--fo-blue);
+    color: white;
+    text-align: left;
+    padding: .65rem .9rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+
+  .info-table tbody tr:nth-child(even) { background: var(--fo-light); }
+
+  .info-table tbody td {
+    padding: .6rem .9rem;
+    border-bottom: 1px solid #DDE4EF;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .info-table tbody td strong { color: var(--fo-blue); }
+
+  /* ── CONTACT STRIP ── */
+  .contact-strip {
+    background: var(--fo-blue);
+    color: white;
+    border-radius: 8px;
+    padding: 1.5rem 1.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .contact-strip .cs-text { flex: 1; min-width: 200px; }
+  .contact-strip .cs-text strong { font-size: 1.1rem; display: block; margin-bottom: .2rem; }
+  .contact-strip .cs-text span { font-size: .88rem; opacity: .8; }
+
+  .cs-btn {
+    background: var(--fo-red);
+    color: white;
+    border: none;
+    font-family: 'Barlow', sans-serif;
+    font-size: .85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .7rem 1.4rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background .2s;
+  }
+
+  .cs-btn:hover { background: #b8001a; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--fo-dark);
+    color: rgba(255,255,255,.6);
+    text-align: center;
+    padding: 1.5rem 2rem;
+    font-size: .78rem;
+  }
+
+  footer strong { color: white; }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    padding: .15rem .55rem;
+    border-radius: 3px;
+    margin-bottom: .5rem;
+  }
+
+  .tag-blue   { background: var(--fo-blue);   color: white; }
+  .tag-red    { background: var(--fo-red);    color: white; }
+  .tag-green  { background: var(--fo-green);  color: white; }
+  .tag-yellow { background: var(--fo-yellow); color: var(--fo-dark); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 2px;
+    background: linear-gradient(to right, var(--fo-red), var(--fo-blue), transparent);
+    margin: 2rem 0;
+    border: none;
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { padding: .6rem 1rem; }
+    .hero { padding: 2rem 1rem 1.5rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .hero-cards { flex-direction: column; }
+    .hero-card { min-width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-fo">
+      <div class="fo-box">FO</div>
+      <div class="fo-label">Énergie<br>et Mines</div>
+    </div>
+    <div class="header-titles">
+      <h1>Guide de l'Alternant · CNPE du Tricastin</h1>
+      <p>Section syndicale FO Tricastin — EDF · Édition 2026</p>
+    </div>
+    <span class="header-badge">IEG</span>
+  </div>
+  <!-- TABS -->
+  <div class="tabs-bar">
+    <div class="tabs-inner">
+      <button class="tab-btn active" onclick="showTab('vacances')" id="tab-vacances">
+        <span class="icon">🏖️</span> Vacances &amp; Loisirs
+      </button>
+      <button class="tab-btn" onclick="showTab('aides')" id="tab-aides">
+        <span class="icon">💶</span> Aides &amp; Primes
+      </button>
+      <button class="tab-btn" onclick="showTab('conges')" id="tab-conges">
+        <span class="icon">📅</span> Congés &amp; Absences
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-kicker">Bienvenue dans les IEG</span>
+    <h2>Tes droits<br><span>en alternance</span></h2>
+    <p class="hero-lead">Tu démarres ton alternance au CNPE du Tricastin ? Ce guide FO rassemble tout ce que tu dois savoir sur tes avantages, tes congés et les aides disponibles.</p>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hc-num">9 388</div>
+        <div class="hc-label">alternants dans les IEG fin 2023</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-num">5 sem.</div>
+        <div class="hc-label">de congés payés par an</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-num">50 %</div>
+        <div class="hc-label">transport en commun pris en charge</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-num">FO</div>
+        <div class="hc-label">à tes côtés à chaque étape</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ═══════════════════════════════════ VACANCES & LOISIRS ═══ -->
+  <div class="section visible" id="section-vacances">
+
+    <div class="section-header">
+      <div class="section-icon">🏖️</div>
+      <div>
+        <h2>Vacances &amp; Loisirs</h2>
+        <p>Séjours, culture, sport — les activités sociales IEG te sont ouvertes dès ton premier jour.</p>
+      </div>
+    </div>
+
+    <div class="alert green">
+      <span class="alert-icon">✅</span>
+      <div>
+        <strong>Bon à savoir</strong>
+        Ton conjoint et tes enfants peuvent également bénéficier des activités sociales des IEG.
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ch-icon">🏢</span>
+          <h3>La CCAS</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-blue">National</span>
+          <p>La Caisse Centrale d'Activités Sociales gère les activités sociales <strong>nationales</strong> : séjours vacances pour adultes et jeunes, colonies, clubs sportifs nationaux.</p>
+          <p>Demande l'ouverture de tes droits dès ton arrivée — ne tarde pas, certaines activités se réservent tôt !</p>
+          <ul class="pill-list">
+            <li>Séjours adultes</li>
+            <li>Séjours jeunes</li>
+            <li>Vacances famille</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head green">
+          <span class="ch-icon">📍</span>
+          <h3>Ta CMCAS locale</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-green">Local</span>
+          <p>Les 66 Caisses Mutuelles Complémentaires d'Activités Sociales sont présentes partout en France et gèrent les activités <strong>de proximité</strong> : loisirs, culture, sport, aides sociales.</p>
+          <p>Pour le Tricastin, renseigne-toi auprès de ta CMCAS de secteur (Rhône-Alpes Sud).</p>
+          <ul class="pill-list">
+            <li>Billetterie spectacles</li>
+            <li>Chèques vacances</li>
+            <li>Clubs sportifs locaux</li>
+            <li>Sorties culturelles</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head dark">
+          <span class="ch-icon">🤝</span>
+          <h3>Ta SLVie</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-blue">Sur site</span>
+          <p>La <strong>Section Locale de Vie</strong> est le point de contact le plus proche de toi, directement sur le site du Tricastin. C'est là que tu t'inscris aux activités proposées et que tu obtiens des infos pratiques.</p>
+          <p>Demande les coordonnées de ta SLVie à ton tuteur dès la première semaine.</p>
+          <ul class="pill-list">
+            <li>Activités sur site</li>
+            <li>Inscription loisirs</li>
+            <li>Infos locales</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head red">
+          <span class="ch-icon">🎭</span>
+          <h3>Culture &amp; Pass</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-red">15–21 ans</span>
+          <p>Le <strong>Pass Culture</strong> est disponible pour les 15–21 ans : cinéma, musées, concerts, livres… Une multitude d'offres culturelles sur une appli dédiée.</p>
+          <p>La CMCAS propose aussi des billets à tarifs réduits pour les spectacles, musées et expositions de la région.</p>
+          <ul class="pill-list">
+            <li>Pass Culture</li>
+            <li>Musées / Expos</li>
+            <li>Cinéma</li>
+            <li>Concerts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head yellow">
+          <span class="ch-icon">⚽</span>
+          <h3>Sport en club</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-yellow">CCAS &amp; CMCAS</span>
+          <p>Grâce aux activités sociales IEG, tu peux accéder à des clubs sportifs à tarifs préférentiels : football, natation, tennis, randonnée, arts martiaux…</p>
+          <p>Certains clubs sont directement gérés par la CMCAS et accessibles avec ta carte d'affilié.</p>
+          <ul class="pill-list">
+            <li>Clubs EDF</li>
+            <li>Tarifs réduits</li>
+            <li>Équipements sportifs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ch-icon">🗺️</span>
+          <h3>Voyages &amp; séjours</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-blue">CCAS</span>
+          <p>La CCAS organise des <strong>séjours vacances</strong> en France et à l'étranger, pour toute la famille. Ski, mer, montagne, city-breaks... Des tarifs très avantageux réservés aux ayants-droit IEG.</p>
+          <p>Consulte le catalogue CCAS en début d'année pour réserver les meilleurs créneaux.</p>
+          <ul class="pill-list">
+            <li>Ski hiver</li>
+            <li>Mer été</li>
+            <li>Séjours linguistiques</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <div class="alert yellow">
+      <span class="alert-icon">💡</span>
+      <div>
+        <strong>Comment s'affilier ?</strong>
+        Demande l'ouverture de tes droits dès ton premier mois. Rends-toi sur le site des Activités Sociales des IEG ou adresse-toi à ta SLVie.
+        En cas de difficulté, <strong>contacte ton représentant FO Tricastin</strong> — il peut t'aider dans les démarches.
+      </div>
+    </div>
+
+    <div class="contact-strip">
+      <div class="cs-text">
+        <strong>FO Tricastin est à tes côtés</strong>
+        <span>Des questions sur les activités sociales ou tes droits ? Contacte-nous.</span>
+      </div>
+      <a href="mailto:contact@fnem-fo.org" class="cs-btn">📧 Contacter FO Tricastin</a>
+    </div>
+
+  </div><!-- /section-vacances -->
+
+
+  <!-- ═══════════════════════════════════ AIDES & PRIMES ═══ -->
+  <div class="section" id="section-aides">
+
+    <div class="section-header">
+      <div class="section-icon">💶</div>
+      <div>
+        <h2>Aides, Primes &amp; Indemnités</h2>
+        <p>Logement, transport, restauration — des dispositifs nationaux et d'entreprise pour soutenir ton quotidien.</p>
+      </div>
+    </div>
+
+    <!-- LOGEMENT -->
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:700;text-transform:uppercase;color:var(--fo-blue);margin-bottom:1rem;">🏠 Logement</h3>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ch-icon">🏠</span>
+          <h3>Aide logement entreprise</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-blue">EDF / IEG</span>
+          <p>Si ton domicile familial est éloigné du Tricastin, tu peux bénéficier <strong>sous conditions</strong> d'une aide au logement de l'entreprise.</p>
+          <p>Ce point est normalement abordé lors de ton recrutement. Si ce n'est pas le cas, interroge ton tuteur ou ton manager.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head green">
+          <span class="ch-icon">📋</span>
+          <h3>APL – CAF</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-green">Nationale</span>
+          <p>L'<strong>Aide Personnalisée au Logement</strong> est une aide mensuelle versée par la CAF, variable selon le lieu de résidence, tes ressources et ta situation familiale.</p>
+          <p>Sa durée n'est pas limitée. À demander dès ton entrée dans le logement sur <strong>caf.fr</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head yellow">
+          <span class="ch-icon">🔑</span>
+          <h3>Mobili-Jeune</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-yellow">Action Logement</span>
+          <p>Aide au logement pour alternants : entre <strong>10 € et 100 € par mois</strong>, sous conditions de ressources et de type de logement.</p>
+          <p>À demander directement sur <strong>actionlogement.fr</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head red">
+          <span class="ch-icon">🛡️</span>
+          <h3>Garantie Visale</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-red">Action Logement</span>
+          <p>Action Logement peut se porter <strong>garant gratuitement</strong> pour toi auprès de ton propriétaire — couvre les loyers impayés et les dégradations locatives.</p>
+          <p>Très utile pour obtenir un appartement sans caution parentale. Conditions à vérifier sur actionlogement.fr.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head dark">
+          <span class="ch-icon">💳</span>
+          <h3>Avance Loca-Pass</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-blue">Prêt 0 %</span>
+          <p>Prêt à taux zéro pour t'aider à verser le <strong>dépôt de garantie</strong> au propriétaire. Montant max : <strong>1 200 €</strong>, remboursement sur 25 mois maximum.</p>
+          <p>Disponible via Action Logement.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ch-icon">🛏️</span>
+          <h3>Foyers Jeunes Travailleurs</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-blue">16–30 ans</span>
+          <p>Les FJT permettent d'accéder à une <strong>chambre meublée individuelle</strong> pour 1 mois à 2 ans, à un loyer modéré.</p>
+          <p>Réservé aux 16–30 ans. Se renseigner auprès de la mairie ou du service Action Logement local.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <!-- TRANSPORT -->
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:700;text-transform:uppercase;color:var(--fo-blue);margin-bottom:1rem;">🚌 Transport</h3>
+
+    <div class="alert">
+      <span class="alert-icon">ℹ️</span>
+      <div>
+        <strong>Obligation employeur</strong>
+        Toutes les entreprises accueillant des alternants doivent prendre en charge <strong>a minima 50 %</strong> des abonnements de transports en commun pour le trajet domicile / lieu de formation ou lieu de travail.
+        Un accord EDF peut améliorer cette prise en charge — renseigne-toi auprès de FO Tricastin.
+      </div>
+    </div>
+
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>Dispositif</th>
+          <th>Qui ?</th>
+          <th>Avantage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Remboursement abonnement</strong></td>
+          <td>Tous alternants</td>
+          <td>≥ 50 % de l'abonnement transport domicile / travail ou formation</td>
+        </tr>
+        <tr>
+          <td><strong>Carte Avantages Jeunes SNCF</strong></td>
+          <td>12–27 ans</td>
+          <td>Réductions de 50 à 100 % sur les trajets train</td>
+        </tr>
+        <tr>
+          <td><strong>Abonnement élèves / apprentis SNCF</strong></td>
+          <td>Apprentis &lt; 29 ans</td>
+          <td>Tarif réduit domicile ↔ lieu de formation</td>
+        </tr>
+        <tr>
+          <td><strong>Trajets A/R école ↔ travail</strong></td>
+          <td>Si domicile loin</td>
+          <td>Remboursement SNCF 2de classe selon accord entreprise</td>
+        </tr>
+        <tr>
+          <td><strong>Permis à 1 €</strong></td>
+          <td>15–25 ans</td>
+          <td>Prêt taux zéro pour financer le permis B, A1 ou A2</td>
+        </tr>
+        <tr>
+          <td><strong>Vélo mécanique (Île-de-France)</strong></td>
+          <td>15–25 ans en IDF</td>
+          <td>Aide de 100 €, plafonnée à 50 % du prix d'achat</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert yellow">
+      <span class="alert-icon">🧾</span>
+      <div>
+        <strong>Garde tes justificatifs !</strong>
+        Conserve tous tes tickets et factures de transport pour les présenter à l'entreprise et déclencher les remboursements.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- RESTAURATION & PRIMES -->
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:700;text-transform:uppercase;color:var(--fo-blue);margin-bottom:1rem;">🍽️ Restauration &amp; Primes</h3>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-head green">
+          <span class="ch-icon">🍽️</span>
+          <h3>Restauration d'entreprise</h3>
+        </div>
+        <div class="card-body">
+          <p>Si le site du Tricastin dispose d'une restauration d'entreprise, tu y as <strong>accès dans les mêmes conditions</strong> que les autres salariés lors de tes journées en entreprise.</p>
+          <p>EDF applique le tarif le plus bas via une subvention directement déduite en caisse.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ch-icon">💰</span>
+          <h3>Prime d'activité</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-blue">CAF · +18 ans</span>
+          <p>La <strong>prime d'activité</strong> est versée par la CAF pour tous les alternants de plus de 18 ans, sous conditions de ressources.</p>
+          <p>Son montant dépend de la composition de ton foyer. À simuler et demander sur <strong>caf.fr</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head yellow">
+          <span class="ch-icon">📈</span>
+          <h3>Intéressement</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-yellow">3 mois d'ancienneté</span>
+          <p>Si EDF verse un intéressement, tu peux en bénéficier comme les autres salariés, à condition d'avoir <strong>au moins 3 mois d'ancienneté</strong> dans l'année concernée.</p>
+          <p>Tu peux choisir un versement direct ou un placement sur ton PEE / PEG.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head red">
+          <span class="ch-icon">🏦</span>
+          <h3>Épargne salariale (PEE / PERO)</h3>
+        </div>
+        <div class="card-body">
+          <p>Tu peux alimenter un <strong>Plan d'Épargne Entreprise</strong> (PEE) avec ton intéressement, parfois abondé par EDF.</p>
+          <p>Un <strong>Plan d'Épargne Retraite Obligatoire</strong> (PERO) peut aussi être alimenté. À la fin de ton contrat, tu peux demander un déblocage anticipé ou un transfert.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head dark">
+          <span class="ch-icon">🪪</span>
+          <h3>Carte étudiant des métiers</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-blue">Apprentis · auto</span>
+          <p>Remise automatiquement aux apprentis. Pour les contrats de pro : formation RNCP, 16–25 ans, durée ≥ 12 mois.</p>
+          <p>Avantages : restaurants et logements universitaires, réductions loisirs et sport, tarifs préférentiels transports. Valable partout en France.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ch-icon">🛠️</span>
+          <h3>Forfait 1er équipement OPCO 2i</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-blue">Apprentis</span>
+          <p>L'OPCO 2i (opérateur de compétences de la branche IEG) peut financer certains frais : repas, logement, <strong>équipement professionnel</strong>.</p>
+          <p>Renseigne-toi directement auprès de ton CFA pour savoir quelles aides te concernent.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="contact-strip">
+      <div class="cs-text">
+        <strong>Tu n'as pas reçu ces aides ?</strong>
+        <span>FO Tricastin peut t'accompagner dans tes démarches et faire valoir tes droits.</span>
+      </div>
+      <a href="mailto:contact@fnem-fo.org" class="cs-btn">📧 Contacter FO Tricastin</a>
+    </div>
+
+  </div><!-- /section-aides -->
+
+
+  <!-- ═══════════════════════════════════ CONGÉS & ABSENCES ═══ -->
+  <div class="section" id="section-conges">
+
+    <div class="section-header">
+      <div class="section-icon">📅</div>
+      <div>
+        <h2>Congés &amp; Autorisations d'absence</h2>
+        <p>Examens, événements familiaux, information syndicale — tous tes droits à l'absence.</p>
+      </div>
+    </div>
+
+    <div class="alert">
+      <span class="alert-icon">📌</span>
+      <div>
+        <strong>Règle générale</strong>
+        Tu as droit aux mêmes congés que les autres salariés de l'entreprise. Les congés doivent être pris <strong>en dehors des périodes de formation</strong>. Des accords EDF peuvent améliorer ces droits — demande à ton tuteur ou à FO Tricastin.
+      </div>
+    </div>
+
+    <!-- TABLE SYNTHÈSE -->
+    <table class="info-table" style="margin-bottom:2rem;">
+      <thead>
+        <tr>
+          <th>Type de congé / absence</th>
+          <th>Durée</th>
+          <th>Rémunéré ?</th>
+          <th>Conditions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Congés payés annuels</strong></td>
+          <td>5 semaines / an (2,5 j/mois)</td>
+          <td>✅ Oui</td>
+          <td>10 j consécutifs entre 1er mai et 31 oct. hors formation</td>
+        </tr>
+        <tr>
+          <td><strong>Préparation d'examen (IEG)</strong></td>
+          <td>5 jours ouvrables</td>
+          <td>✅ Oui</td>
+          <td>Dans le mois précédant les épreuves — spécifique aux IEG !</td>
+        </tr>
+        <tr>
+          <td><strong>Jour d'examen</strong></td>
+          <td>Durée de l'épreuve</td>
+          <td>✅ Oui</td>
+          <td>Présenter la convocation à l'employeur</td>
+        </tr>
+        <tr>
+          <td><strong>Journée Défense et Citoyenneté (JDC)</strong></td>
+          <td>1 jour</td>
+          <td>✅ Oui</td>
+          <td>Présenter la convocation JDC à l'employeur</td>
+        </tr>
+        <tr>
+          <td><strong>Fête locale</strong></td>
+          <td>1 jour</td>
+          <td>✅ Oui</td>
+          <td>Si la fête locale a lieu pendant la période en entreprise</td>
+        </tr>
+        <tr>
+          <td><strong>Journée de solidarité</strong></td>
+          <td>1 jour</td>
+          <td>❌ Non rémunéré</td>
+          <td>Travail sans salaire supplémentaire — financement EHPAD / handicap</td>
+        </tr>
+        <tr>
+          <td><strong>Événements familiaux</strong></td>
+          <td>Variable</td>
+          <td>✅ Oui</td>
+          <td>Mariage, PACS, naissance, décès — sans condition d'ancienneté</td>
+        </tr>
+        <tr>
+          <td><strong>Maladie enfant / proche grave</strong></td>
+          <td>Variable</td>
+          <td>Partiel</td>
+          <td>Condition d'ancienneté selon le type de congé</td>
+        </tr>
+        <tr>
+          <td><strong>Congé parental d'éducation</strong></td>
+          <td>Variable</td>
+          <td>❌ Non</td>
+          <td>Avec condition d'ancienneté</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ch-icon">📝</span>
+          <h3>Congés annuels</h3>
+        </div>
+        <div class="card-body">
+          <p>Tu as droit à <strong>5 semaines de congés payés par an</strong>, soit 2,5 jours ouvrables par mois travaillé (1er mai → 30 avril suivant).</p>
+          <p>Tu dois prendre <strong>10 jours consécutifs</strong> entre le 1er mai et le 31 octobre, en dehors de tes périodes de formation en école.</p>
+          <p>Fais tes demandes à l'avance, en accord avec ton tuteur et ton manager.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head red">
+          <span class="ch-icon">🎓</span>
+          <h3>Préparation aux examens</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-red">Spécifique IEG !</span>
+          <p>Dans les IEG, tous les alternants (apprentis ET contrats de pro) ont droit à <strong>5 jours ouvrables d'absence rémunérée</strong> pour préparer leurs épreuves, dans le mois qui précède les examens.</p>
+          <p>Pense à transmettre ta convocation d'examen à ton employeur — l'examen est considéré comme du temps de travail.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head green">
+          <span class="ch-icon">🪖</span>
+          <h3>JDC</h3>
+        </div>
+        <div class="card-body">
+          <p>Pour participer à la <strong>Journée Défense et Citoyenneté</strong>, tu bénéficies d'une <strong>autorisation d'absence d'un jour sans perte de salaire</strong>.</p>
+          <p>Présente ta convocation JDC à ton employeur. Si tu as déjà accompli cette journée dans l'année, justifie-le auprès de ton employeur actuel.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head dark">
+          <span class="ch-icon">🎉</span>
+          <h3>Événements familiaux</h3>
+        </div>
+        <div class="card-body">
+          <p>Mariage, PACS, naissance, adoption, décès d'un proche — ces congés sont accordés <strong>sans condition d'ancienneté</strong>.</p>
+          <p>Durées définies par la loi et potentiellement améliorées par accord EDF. Renseigne-toi auprès de ton responsable RH ou de FO Tricastin.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head yellow">
+          <span class="ch-icon">🔔</span>
+          <h3>Information syndicale</h3>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-yellow">Droit syndical</span>
+          <p>En tant que salarié, tu as le droit d'assister aux <strong>réunions d'information syndicale</strong> organisées par FO Tricastin dans l'entreprise, pendant le temps de travail.</p>
+          <p>Les modalités pratiques (fréquence, durée) sont définies par accord avec la direction. Tes représentants FO peuvent t'informer des prochains rendez-vous.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="ch-icon">⚖️</span>
+          <h3>Tes droits syndicaux</h3>
+        </div>
+        <div class="card-body">
+          <p>Tu es <strong>électeur et éligible</strong> aux Instances Représentatives du Personnel (IRP) dès ton entrée dans l'entreprise.</p>
+          <p>Tu peux contacter les représentants FO du CNPE du Tricastin à tout moment pour toute question sur tes droits, une difficulté au travail ou une démarche administrative.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="alert red">
+      <span class="alert-icon">⚠️</span>
+      <div>
+        <strong>En cas de maladie ou d'accident</strong>
+        Préviens ton manager ET ton tuteur dans les 24 h. En cas d'arrêt de travail, envoie les volets 1 &amp; 2 à ta CPAM et le volet 3 à ton tuteur dans les 48 h. En cas d'<strong>accident du travail</strong> (y compris sur le trajet), informe dans les 24 h — tu as droit à la prise en charge à 100 % des frais médicaux.
+      </div>
+    </div>
+
+    <div class="contact-strip">
+      <div class="cs-text">
+        <strong>Une absence refusée ? Un droit non respecté ?</strong>
+        <span>FO Tricastin défend tes droits. N'hésite pas à nous contacter.</span>
+      </div>
+      <a href="mailto:contact@fnem-fo.org" class="cs-btn">📧 Contacter FO Tricastin</a>
+    </div>
+
+  </div><!-- /section-conges -->
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <strong>FO Énergie et Mines – Section FO Tricastin</strong><br>
+  46 rue de Lagny · 93100 Montreuil · <a href="https://www.fnem-fo.org" style="color:rgba(255,255,255,.7)">www.fnem-fo.org</a><br>
+  <span style="font-size:.72rem;opacity:.6;margin-top:.4rem;display:block;">Guide non exhaustif – édition avril 2026 · Toutes les dispositions locales EDF peuvent être plus avantageuses.</span>
+</footer>
+
+<script>
+  function showTab(name) {
+    // hide all sections
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    // show target
+    document.getElementById('section-' + name).classList.add('visible');
+    // update tab buttons
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    // scroll to main
+    document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>
